@@ -13,7 +13,7 @@ source:
   sha256: fa9d49af45d22c922b62d90476d7037b73cf5961046e743f246e0b10ec781b36
 
 build:
-  number: 0
+  number: 1
   skip:
     - win
 
@@ -25,8 +25,10 @@ requirements:
     - ${{ stdlib("c") }}
     - cmake >=3.13
     - ninja >=1.13
-  host:
-  run:
+    # Runs the generator scripts for the version header and Fortran interface
+    - python >=3.9
+  run_exports:
+    - ${{ pin_subpackage(name, upper_bound="x") }}
 
 tests:
   - package_contents:
@@ -40,15 +42,30 @@ tests:
       lib:
         - ${{ name }}
         - ${{ name }}f
+  - files:
+      recipe:
+        - tests/
+    requirements:
+      run:
+        - ${{ compiler("c") }}
+        - ${{ compiler("fortran") }}
+        - ${{ stdlib("c") }}
+        - cmake >=3.13
+        - ninja >=1.13
+    script:
+      - cmake -S tests -B test-build -GNinja ${CMAKE_ARGS}
+      - cmake --build test-build
+      - ./test-build/test_c
+      - ./test-build/test_fortran
 
 about:
   homepage: https://github.com/libxsmm/libxsmm
   license: BSD-3-Clause
   license_file: LICENSE.md
-  summary: LIBXSMM is high performance library for small dense and sparse linear algebra opertions
+  summary: LIBXSMM is a high performance library for small dense and sparse linear algebra operations
   description: |
-    LIBXSMM is high performance library for small dense and sparse linear
-    algebra opertions incl. GEMM and elementwise primities often seen in deep
+    LIBXSMM is a high performance library for small dense and sparse linear
+    algebra operations incl. GEMM and elementwise primitives often seen in deep
     learning applications. It also serves as reference implementation of Tensor
     Processing Primitives (TPP), a programming abstraction for efficient and
     portable deep learning and HPC workloads. With version 2.0, LIBXSMM focuses on
