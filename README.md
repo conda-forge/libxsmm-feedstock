@@ -7,14 +7,14 @@ Home: https://github.com/libxsmm/libxsmm
 
 Package license: BSD-3-Clause
 
-Summary: LIBXSMM is high performance library for small dense and sparse linear algebra opertions
+Summary: LIBXSMM is a high performance library for small dense and sparse linear algebra operations
 
 Development: https://github.com/libxsmm/libxsmm
 
 Documentation: https://libxsmm.readthedocs.io/
 
-LIBXSMM is high performance library for small dense and sparse linear
-algebra opertions incl. GEMM and elementwise primities often seen in deep
+LIBXSMM is a high performance library for small dense and sparse linear
+algebra operations incl. GEMM and elementwise primitives often seen in deep
 learning applications. It also serves as reference implementation of Tensor
 Processing Primitives (TPP), a programming abstraction for efficient and
 portable deep learning and HPC workloads. With version 2.0, LIBXSMM focuses on
